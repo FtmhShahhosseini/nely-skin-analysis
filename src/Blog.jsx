@@ -10,53 +10,47 @@ const categories = [
 ];
 
 const articles = [
-  {
-    id: 1,
-    category: "acne",
-    categoryLabel: "آکنه و جوش",
-    title: "راهنمای جامع شناخت و درمان انواع جوش صورت",
-    excerpt:
-      "با انواع جوش، علت‌های ایجاد آن‌ها و روش‌های اصولی مراقبت از پوست آشنا شوید؛ از شناخت جوش‌های سرسیاه تا آکنه‌های التهابی.",
-    readTime: "۸ دقیقه مطالعه",
-    date: "آموزش مراقبت از پوست",
-    tone: "blue",
-    symbol: "✧",
-  },
+{
+  id: 1,
+  category: "acne",
+  categoryLabel: "آکنه و جوش",
+  title: "راهنمای جامع شناخت و درمان انواع جوش صورت",
+  excerpt: "...",
+  readTime: "۸ دقیقه مطالعه",
+  date: "آموزش مراقبت از پوست",
+  tone: "blue",
+  symbol: "✧",
+  image: "/assets/blog/acne.png",
+},
   {
     id: 2,
     category: "routine",
     categoryLabel: "روتین مراقبتی",
     title: "۵ اشتباه رایج که پوست چرب شما را بدتر می‌کند!",
-    excerpt:
-      "گاهی عادت‌های به‌ظاهر مفید می‌توانند چربی و حساسیت پوست را بیشتر کنند. این اشتباه‌ها را بشناسید و اصلاح کنید.",
+    excerpt: "گاهی عادت‌های به‌ظاهر مفید می‌توانند چربی و حساسیت پوست را بیشتر کنند.",
     readTime: "۶ دقیقه مطالعه",
     date: "راهنمای روتین",
-    tone: "pink",
-    symbol: "♡",
+    image: "/assets/blog/oily-skin.png",
   },
   {
     id: 3,
     category: "ingredients",
     categoryLabel: "ترکیبات پوستی",
     title: "۳ ترکیب مؤثر برای مراقبت از پوست چرب",
-    excerpt:
-      "در انتخاب محصولات، شناخت ترکیبات فعال اهمیت زیادی دارد. با چند ترکیب پرکاربرد و نقش آن‌ها در مراقبت از پوست آشنا شوید.",
+    excerpt: "با چند ترکیب پرکاربرد و نقش آن‌ها در مراقبت از پوست آشنا شوید.",
     readTime: "۵ دقیقه مطالعه",
     date: "دانش ترکیبات",
-    tone: "lavender",
-    symbol: "✦",
+    image: "/assets/blog/skincare-ingredients.png",
   },
   {
     id: 4,
     category: "routine",
     categoryLabel: "روتین مراقبتی",
     title: "راهنمای کامل روتین پوست چرب؛ صبح و شب",
-    excerpt:
-      "یک برنامه ساده و قابل اجرا برای پاک‌سازی، آبرسانی و محافظت روزانه از پوست چرب.",
+    excerpt: "یک برنامه ساده و قابل اجرا برای پاک‌سازی، آبرسانی و محافظت روزانه از پوست چرب.",
     readTime: "۷ دقیقه مطالعه",
     date: "مراقبت روزانه",
-    tone: "cream",
-    symbol: "◉",
+    image: "/assets/blog/skincare-routine.png",
   },
   {
     id: 5,
@@ -68,19 +62,17 @@ const articles = [
     readTime: "۴ دقیقه مطالعه",
     date: "مبانی شناخت پوست",
     tone: "pink",
-    symbol: "❋",
+    image: "/assets/blog/skin-type.png",
   },
   {
     id: 6,
     category: "basics",
     categoryLabel: "شناخت پوست",
     title: "پوست خشک با پوست کم‌آب چه تفاوتی دارد؟",
-    excerpt:
-      "خشکی و کم‌آبی پوست یکسان نیستند. نشانه‌های هرکدام را بشناسید تا مراقبت دقیق‌تری داشته باشید.",
+    excerpt: "خشکی و کم‌آبی پوست یکسان نیستند. نشانه‌های هرکدام را بشناسید.",
     readTime: "۵ دقیقه مطالعه",
     date: "دانش پوست",
-    tone: "blue",
-    symbol: "❀",
+    image: "/assets/blog/dry-vs-dehydrated.png",
   },
 ];
 
@@ -118,6 +110,7 @@ const articleBody = {
 };
 
 export default function Blog() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState("all");
   const [search, setSearch] = useState("");
   const [selectedArticle, setSelectedArticle] = useState(null);
@@ -140,20 +133,41 @@ export default function Blog() {
 
   return (
     <div className="app blog-page" dir="rtl">
-      <header className="navbar blog-navbar">
-        <a className="brand" href="/">
+<header className="navbar">
+        <a className="brand" href="#home">
           <span className="brand-symbol">S</span>
-          <span>SKIN<span className="brand-light">AI</span></span>
+          <span>
+            SKIN<span className="brand-light">AI</span>
+          </span>
         </a>
-        <nav>
-          <a href="/">خانه</a>
-          <a href="/#features">قابلیت‌ها</a>
-          <a href="/#camera">تحلیل پوست</a>
-          <a className="blog-nav-active" href="/blog">بلاگ</a>
-        </nav>
-        <a className="nav-button" href="/#camera">
-          شروع تحلیل <span>←</span>
-        </a>
+
+        <button
+          type="button"
+          className={`mobile-menu-toggle ${mobileMenuOpen ? "is-open" : ""}`}
+          aria-label={mobileMenuOpen ? "بستن منو" : "باز کردن منو"}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="main-navigation"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+        >
+          <span /> <span /> <span />
+        </button>
+
+<nav id="main-navigation" className={mobileMenuOpen ? "is-open" : ""}>
+  <a href="/#home" onClick={() => setMobileMenuOpen(false)}>خانه</a>
+  <a href="/#features" onClick={() => setMobileMenuOpen(false)}>قابلیت‌ها</a>
+  <a href="/#journey" onClick={() => setMobileMenuOpen(false)}>مراحل کار</a>
+  <a href="/#guide" onClick={() => setMobileMenuOpen(false)}>راهنمای عکس</a>
+  <a href="/blog" onClick={() => setMobileMenuOpen(false)}>بلاگ</a>
+  <a href="/#faq" onClick={() => setMobileMenuOpen(false)}>سؤالات</a>
+</nav>
+
+          <a
+            href="/#analysis"
+            className="nav-button"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            شروع تحلیل <span>←</span>
+          </a>
       </header>
 
       <main className="blog-main">
@@ -227,16 +241,24 @@ export default function Blog() {
                 <div className="blog-card-grid">
                   {visibleArticles.map((article, index) => (
                     <article className="blog-card" key={article.id}>
-                      <button
-                        type="button"
-                        className={`blog-card-visual visual-${article.tone}`}
-                        onClick={() => setSelectedArticle(article.id)}
-                        aria-label={`مطالعه ${article.title}`}
-                      >
-                        <span className="blog-card-number">{String(index + 1).padStart(2, "0")}</span>
-                        <span className="blog-card-symbol">{article.symbol}</span>
-                        <span className="blog-visual-caption">SKIN AI / JOURNAL</span>
-                      </button>
+
+                                  <button
+                                    type="button"
+                                    className="blog-card-visual"
+                                    onClick={() => setSelectedArticle(article.id)}
+                                    aria-label={`مطالعه ${article.title}`}
+                                  >
+                                    <img
+                                      src={article.image}
+                                      alt={article.title}
+                                      loading="lazy"
+                                    />
+
+                                    <span className="blog-card-number">
+                                      {String(index + 1).padStart(2, "0")}
+                                    </span>
+                                  </button>
+
                       <div className="blog-card-body">
                         <span className="blog-card-category">{article.categoryLabel}</span>
                         <h3>{article.title}</h3>
@@ -263,9 +285,9 @@ export default function Blog() {
             <button className="blog-back-button" onClick={() => setSelectedArticle(null)}>
               <span>→</span> بازگشت به همه مطالب
             </button>
-            <div className={`blog-article-cover visual-${selected.tone}`}>
-              <span>{selected.symbol}</span>
-            </div>
+            <div className="blog-article-cover">
+                  <img src={selected.image} alt={selected.title} />
+                </div>
             <div className="blog-article-content">
               <span className="blog-card-category">{selected.categoryLabel}</span>
               <h2>{selected.title}</h2>
@@ -286,19 +308,57 @@ export default function Blog() {
         )}
       </main>
 
-      <footer className="blog-footer">
-        <a className="brand footer-brand" href="/">
-          <span className="brand-symbol">S</span>
-          <span>SKIN<span className="brand-light">AI</span></span>
-        </a>
-        <p>زیبایی از شناخت و مراقبت شروع می‌شود.</p>
-        <div className="blog-footer-links">
-          <a href="/">خانه</a>
-          <a href="/#camera">تحلیل پوست</a>
-          <a href="/blog">مجله آموزشی</a>
-        </div>
-        <small>© Skin AI — Smart Skin Analysis</small>
-      </footer>
+<footer className="site-footer">
+  <div className="footer-main">
+
+    {/* معرفی برند */}
+    <div className="footer-about">
+      <div className="footer-logo">
+        <span className="footer-logo-icon">✦</span>
+        <span>NELY</span>
+      </div>
+
+      <p>
+        زیبایی پوستت از شناخت درست اون شروع می‌شه.
+        با کمک هوش مصنوعی، نیازهای پوستت رو بهتر بشناس
+        و قدم‌های آگاهانه‌تری برای مراقبت ازش بردار.
+      </p>
+
+      <span className="footer-tagline">
+        SMART SKIN ANALYSIS
+      </span>
+    </div>
+
+    {/* دسترسی سریع */}
+    <div className="footer-links">
+      <h4>دسترسی سریع</h4>
+      <a href="#home">صفحه اصلی</a>
+      <a href="#guide">راهنمای عکاسی</a>
+      <a href="#analysis">تحلیل پوست</a>
+    </div>
+
+    {/* درباره تحلیل */}
+    <div className="footer-links">
+      <h4>درباره NELY</h4>
+      <p>شناخت بهتر پوست، انتخاب آگاهانه‌تر.</p>
+      <div className="footer-feature">
+        <span>✧</span>
+        تحلیل هوشمند پوست
+      </div>
+      <div className="footer-feature">
+        <span>✧</span>
+        پیشنهادهای شخصی‌سازی‌شده
+      </div>
+    </div>
+
+  </div>
+
+  {/* نوار پایانی */}
+  <div className="footer-bottom">
+    <span>ساخته‌شده با عشق برای مراقبت بهتر از پوست تو ♡</span>
+    <span className="footer-copy">© 2026 NELY SKINCARE</span>
+  </div>
+</footer>
     </div>
   );
 }

@@ -3,7 +3,15 @@ import Camera from "./components/Camera";
 import { useEffect, useState } from "react";
 import Blog from "./Blog";
 import { Onboarding, PhoneLogin, SkinConsent, AnalysisStatus } from "./components/FlowPages";
-import { ScanFace, Microscope, WandSparkles } from "lucide-react";
+import {
+  ScanFace,
+  Microscope,
+  WandSparkles,
+  Sun,
+  FilterX,
+  Camera as CameraIcon
+} from "lucide-react";
+
 const features = [
   {
     icon: "✧",
@@ -216,17 +224,6 @@ export default function App() {
           <a href="#home" onClick={() => setMobileMenuOpen(false)}>خانه</a>
           <a href="#features" onClick={() => setMobileMenuOpen(false)}>قابلیت‌ها</a>
 
-          <a
-            href="#questionnaire"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              startQuestionnaire();
-            }}
-          >
-            تحلیل پوست
-          </a>
-
           <a href="#journey" onClick={() => setMobileMenuOpen(false)}>مراحل کار</a>
           <a href="#guide" onClick={() => setMobileMenuOpen(false)}>راهنمای عکس</a>
           <a href="/blog" onClick={() => setMobileMenuOpen(false)}>بلاگ</a>
@@ -434,22 +431,69 @@ export default function App() {
           </div>
         </section>
 
-        <section className="photo-guide-section" id="guide">
-          <div className="photo-guide-copy">
-            <span className="section-eyebrow">BETTER PHOTO, BETTER INPUT</span>
-            <h2>برای یک تصویر مناسب، این چند نکته رو رعایت کن.</h2>
-            <p>کیفیت عکس روی ورودی مدل اثر می‌گذارد. قبل از شروع، این موارد را بررسی کن.</p>
-            <button type="button" className="btn-primary" onClick={startQuestionnaire}>
-              آماده‌ام، شروع کنیم <span>←</span>
-            </button>
-          </div>
-          <div className="photo-checklist">
-            <div className="photo-tip"><span>✓</span><div><strong>نور طبیعی و یکنواخت</strong><small>روبه‌روی پنجره بایست؛ نور مستقیم و سایه شدید نباشد.</small></div></div>
-            <div className="photo-tip"><span>✓</span><div><strong>صورت کاملاً داخل کادر</strong><small>چهره روبه‌دوربین باشد و بخش‌های اصلی صورت دیده شوند.</small></div></div>
-            <div className="photo-tip"><span>✓</span><div><strong>بدون فیلتر و افکت</strong><small>از فیلتر زیبایی، آرایش سنگین و ویرایش تصویر پرهیز کن.</small></div></div>
-            <div className="photo-tip"><span>✓</span><div><strong>تصویر واضح و بدون لرزش</strong><small>لنز دوربین را تمیز کن و هنگام ثبت عکس ثابت بمان.</small></div></div>
-          </div>
-        </section>
+        
+<section className="photo-guide-section" id="guide">
+  <div className="photo-guide-copy">
+    <span className="section-eyebrow">BETTER PHOTO, BETTER INPUT</span>
+    <h2>برای یک تصویر مناسب، این چند نکته رو رعایت کن.</h2>
+    <p>
+      کیفیت عکس روی ورودی مدل اثر می‌گذارد. قبل از شروع،
+      این موارد را بررسی کن.
+    </p>
+
+    <button
+      type="button"
+      className="btn-primary"
+      onClick={startQuestionnaire}
+    >
+      آماده‌ام، شروع کنیم <span>←</span>
+    </button>
+  </div>
+
+  <div className="photo-checklist">
+
+    <div className="photo-tip">
+      <span className="photo-tip-icon">
+        <Sun />
+      </span>
+      <div>
+        <strong>نور طبیعی و یکنواخت</strong>
+        <small>روبه‌روی پنجره بایست؛ نور مستقیم و سایه شدید نباشد.</small>
+      </div>
+    </div>
+
+    <div className="photo-tip">
+      <span className="photo-tip-icon">
+        <ScanFace />
+      </span>
+      <div>
+        <strong>صورت کاملاً داخل کادر</strong>
+        <small>چهره روبه‌دوربین باشد و بخش‌های اصلی صورت دیده شوند.</small>
+      </div>
+    </div>
+
+    <div className="photo-tip">
+      <span className="photo-tip-icon">
+        <FilterX />
+      </span>
+      <div>
+        <strong>بدون فیلتر و افکت</strong>
+        <small>از فیلتر زیبایی، آرایش سنگین و ویرایش تصویر پرهیز کن.</small>
+      </div>
+    </div>
+
+    <div className="photo-tip">
+      <span className="photo-tip-icon">
+        <CameraIcon />
+      </span>
+      <div>
+        <strong>تصویر واضح و بدون لرزش</strong>
+        <small>لنز دوربین را تمیز کن و هنگام ثبت عکس ثابت بمان.</small>
+      </div>
+    </div>
+
+  </div>
+</section>
 
         <section className="care-basics-section">
           <div className="section-heading">
@@ -498,18 +542,59 @@ export default function App() {
 
       </main>
 
-      <footer id="about">
-        <a className="brand footer-brand" href="#home">
-          <span className="brand-symbol">S</span>
-          <span>
-            SKIN<span className="brand-light">AI</span>
-          </span>
-        </a>
+      
+<footer className="site-footer">
+  <div className="footer-main">
 
-        <p>زیبایی از شناخت و مراقبت شروع می‌شود.</p>
+    {/* معرفی برند */}
+    <div className="footer-about">
+      <div className="footer-logo">
+        <span className="footer-logo-icon">✦</span>
+        <span>NELY</span>
+      </div>
 
-        <small>© Skin AI — Smart Skin Analysis</small>
-      </footer>
+      <p>
+        زیبایی پوستت از شناخت درست اون شروع می‌شه.
+        با کمک هوش مصنوعی، نیازهای پوستت رو بهتر بشناس
+        و قدم‌های آگاهانه‌تری برای مراقبت ازش بردار.
+      </p>
+
+      <span className="footer-tagline">
+        SMART SKIN ANALYSIS
+      </span>
+    </div>
+
+    {/* دسترسی سریع */}
+    <div className="footer-links">
+      <h4>دسترسی سریع</h4>
+      <a href="#home">صفحه اصلی</a>
+      <a href="#guide">راهنمای عکاسی</a>
+      <a href="#analysis">تحلیل پوست</a>
+    </div>
+
+    {/* درباره تحلیل */}
+    <div className="footer-links">
+      <h4>درباره NELY</h4>
+      <p>شناخت بهتر پوست، انتخاب آگاهانه‌تر.</p>
+      <div className="footer-feature">
+        <span>✧</span>
+        تحلیل هوشمند پوست
+      </div>
+      <div className="footer-feature">
+        <span>✧</span>
+        پیشنهادهای شخصی‌سازی‌شده
+      </div>
+    </div>
+
+  </div>
+
+  {/* نوار پایانی */}
+  <div className="footer-bottom">
+    <span>ساخته‌شده با عشق برای مراقبت بهتر از پوست تو ♡</span>
+    <span className="footer-copy">© 2026 NELY SKINCARE</span>
+  </div>
+</footer>
+
     </div>
   );
 }

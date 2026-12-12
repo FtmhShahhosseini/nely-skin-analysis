@@ -872,17 +872,113 @@ textarea:focus-visible {
 }
 
 .panel-footer {
-  margin-top: 25px;
-  padding-top: 15px;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  border-top: 1px solid #f1eaf3;
-  color: #b1a5b8;
-  font-size: 9px;
-  letter-spacing: .5px;
+  width: 100%;
+  margin-top: 34px;
+  padding-top: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 18px 24px;
+  border-top: 1px solid #f0e8f3;
+  color: #95899f;
+  text-align: right;
 }
 
+.footer-brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.footer-brand-mark {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #efdfef;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #a574c6;
+}
+
+.footer-brand-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.footer-brand-copy strong {
+  color: #765b8e;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+}
+
+.footer-brand-copy span {
+  color: #a397aa;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.footer-note {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  color: #93859d;
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+.footer-note svg {
+  flex: 0 0 auto;
+  color: #9c83bd;
+}
+
+.footer-bottom {
+  grid-column: 1 / -1;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #f5eff6;
+  color: #b0a5b6;
+  font-size: 9px;
+}
+
+.footer-copyright {
+  direction: ltr;
+  color: #a18cac;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+/* Clean footer background */
+.panel-footer {
+  position: relative;
+  isolation: isolate;
+  background: #fff !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.panel-footer::before,
+.panel-footer::after {
+  content: none !important;
+  display: none !important;
+}
+
+.footer-brand-mark {
+  background: #fff !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
 /* ================================
    SKIN SCAN ROOM
 ================================ */
@@ -1127,20 +1223,29 @@ textarea:focus-visible {
 }
 
 .welcome-button-icon {
-  width: 43px;
-  height: 43px;
-  flex: 0 0 43px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  background: #f8e5f0;
-  color: #bd79a6;
-  font-size: 21px;
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  color: #8052d8;
+  background: linear-gradient(135deg, #f3eaff, #fceafa);
+  border: 1px solid #e9dafa;
+  transition: all 0.3s ease;
 }
 
 .welcome-questionnaire-button .welcome-button-icon {
   background: #eee8f8;
   color: #967ac0;
+}
+
+.welcome-scan-button:hover .welcome-button-icon,
+.welcome-questionnaire-button:hover .welcome-button-icon {
+  transform: scale(1.08) rotate(-5deg);
+  background: linear-gradient(135deg, #8052d8, #c36cda);
+  color: white;
+  box-shadow: 0 6px 18px #8052d840;
 }
 
 .welcome-button-text {
@@ -1668,5 +1773,130 @@ textarea:focus-visible {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+
+/* ================================
+   LARGE DESKTOP REFINEMENTS
+================================ */
+
+@media (min-width: 1200px) {
+  .nelly-shell {
+    padding: 34px clamp(28px, 5vw, 76px) 56px;
+  }
+
+  .nelly-topbar {
+    width: min(100%, 1120px);
+    height: 64px;
+    margin-bottom: 30px;
+    padding-inline: 25px;
+  }
+
+  .nelly-panel {
+    width: min(100%, 940px);
+    padding: 42px clamp(38px, 5vw, 58px);
+    border-radius: 34px;
+  }
+
+  .panel-head h1 {
+    font-size: 27px;
+  }
+
+  .progress-copy {
+    font-size: 12px;
+  }
+
+  .step-mascot-wrap {
+    margin-bottom: 8px;
+  }
+
+  .nelly-mascot {
+    width: 168px;
+    height: 158px;
+  }
+
+  .nelly-mascot-image {
+    width: 160px;
+    height: 160px;
+  }
+
+  .conversation-bubble,
+  .welcome-content,
+  .answer-area,
+  .action-row {
+    width: min(100%, 680px);
+  }
+
+  .conversation-bubble {
+    padding: 18px 22px;
+  }
+
+  .nelly-message {
+    font-size: 14px;
+  }
+
+  .question-title {
+    margin-top: 27px;
+    font-size: 23px;
+  }
+
+  .field-hint,
+  .welcome-content > p {
+    font-size: 13px;
+  }
+
+  .answer-option {
+    min-height: 54px;
+    padding: 13px 17px;
+    font-size: 13px;
+  }
+
+  .nelly-input {
+    height: 58px;
+  }
+
+  .nelly-textarea {
+    min-height: 120px;
+  }
+
+  .panel-footer {
+    margin-top: 42px;
+    padding-top: 24px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .nelly-panel {
+    width: min(100%, 980px);
+  }
+
+  .nelly-shell {
+    padding-top: 42px;
+  }
+}
+
+@media (max-width: 600px) {
+  .panel-footer {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    margin-top: 25px;
+    padding-top: 16px;
+  }
+
+  .footer-brand-mark {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .footer-note {
+    align-items: flex-start;
+    font-size: 9px;
+  }
+
+  .footer-bottom {
+    margin-top: 2px;
+    padding-top: 10px;
   }
 }

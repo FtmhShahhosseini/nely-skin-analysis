@@ -4,7 +4,7 @@ import nelyImage from "./assets/nely.png";
 import femaleAvatar from "./assets/nely-gender-female.png";
 import maleAvatar from "./assets/nely-gender-male.png";
 import "./SkinQuestionnaire.css";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, Camera, ClipboardList, ShieldCheck, Sparkles } from "lucide-react";
 
 // ==========================================
 // تنظیمات تاریخ شمسی
@@ -1152,7 +1152,7 @@ export default function SkinQuestionnaire({
                 >
 
                   <span className="welcome-button-icon">
-                    📸
+                    <Camera size={23} strokeWidth={1.8} />
                   </span>
 
                   <span className="welcome-button-text">
@@ -1180,7 +1180,7 @@ export default function SkinQuestionnaire({
                 >
 
                   <span className="welcome-button-icon">
-                    💗
+                    <ClipboardList size={23} strokeWidth={1.8} />
                   </span>
 
                   <span className="welcome-button-text">
@@ -1404,8 +1404,25 @@ export default function SkinQuestionnaire({
         </div>
 
         <footer className="panel-footer">
-          <span>پلتفرم هوشمند آنالیز پوست</span>
-          <span>NELY SKINCARE</span>
+          <div className="footer-brand">
+            <span className="footer-brand-mark" aria-hidden="true">
+              <Sparkles size={19} strokeWidth={1.8} />
+            </span>
+            <div className="footer-brand-copy">
+              <strong>NELY SKINCARE</strong>
+              <span>همراه هوشمند مراقبت از پوست</span>
+            </div>
+          </div>
+
+          <div className="footer-note">
+            <ShieldCheck size={17} strokeWidth={1.8} aria-hidden="true" />
+            <span>پیشنهادها با توجه به پاسخ‌های تو شخصی‌سازی می‌شن.</span>
+          </div>
+
+          <div className="footer-bottom">
+            <span>با عشق برای شناخت بهتر پوست تو</span>
+            <span className="footer-copyright">© NELY</span>
+          </div>
         </footer>
 
       </section>

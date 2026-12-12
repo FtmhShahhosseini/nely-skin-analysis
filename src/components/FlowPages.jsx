@@ -122,7 +122,7 @@ export function SkinConsent({ onContinue, onBack, answers }) {
         </button>
 
         <button className="consent-secondary" onClick={onBack}>
-          <span>بازگشت به چت</span>
+          <span>بازگشت به مرحله قبل</span>
           <span className="chat-dot">▰</span>
         </button>
       </div>
@@ -161,28 +161,29 @@ export function SkinConsent({ onContinue, onBack, answers }) {
               سایه شدید نتیجه را خراب می‌کند.
             </p>
 
-            {/* نکات مهم عکاسی */}
-            <div className="light-tips">
-              <div>
-                <Glasses />
-                <b>عینک رو بردار</b>
+              {/* نکات مهم عکاسی */}
+              <div className="light-tips">
+                <div>
+                  <img src="/remove-glasses.png" alt="برداشتن عینک" />
+                  <b>عینک رو بردار</b>
+                </div>
+
+                <div>
+                  <img src="face-natural-light.png" alt="نور طبیعی" />
+                  <b>رو به نور بایست</b>
+                </div>
+
+                <div>
+                  <img src="/no-makeup.png" alt="بدون آرایش" />
+                  <b>آرایش نداشته باش</b>
+                </div>
+
+                <div>
+                  <img src="/center-face.png" alt="قرارگیری در مرکز کادر" />
+                  <b>خودت رو وسط کادر قرار بده</b>
+                </div>
               </div>
 
-              <div>
-                <Sun />
-                <b>رو به نور بایست</b>
-              </div>
-
-              <div>
-                <Sparkles />
-                <b>آرایش نداشته باش</b>
-              </div>
-
-              <div>
-                <CameraIcon />
-                <b>خودت رو وسط کادر قرار بده</b>
-              </div>
-            </div>
 
             {/* تصاویر نمونه عکس درست و نادرست */}
             <div className="photo-examples">
